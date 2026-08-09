@@ -13,6 +13,15 @@
 
 Select a screen region, OCR it with macOS Vision, and copy the recognised text to the clipboard. Requires pyobjc Vision + Quartz frameworks: python3 -m pip install --user pyobjc-framework-Vision pyobjc-framework-Quartz
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/ScreenshotOCR.git
+cd ScreenshotOCR
+```
+
 ## Usage
 
 ```bash
@@ -23,6 +32,10 @@ python3 screenshot_ocr.py --about
 ## Requirements
 
 - pyobjc Vision/Quartz — `python3 -m pip install --user pyobjc-framework-Vision pyobjc-framework-Quartz`
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 

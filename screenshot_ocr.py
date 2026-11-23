@@ -25,11 +25,18 @@ def ocr(path: str) -> str:
     from Foundation import NSURL
     url = NSURL.fileURLWithPath_(path)
     src = Quartz.CGImageSourceCreateWithURL(url, None)
-    cg = Quartz.CGImageSourceCreateImageAtIndex(src, 0, None)
+    cg = Quartz.CGImageSourceCreateImageAtIndex(src, 0, None) if src else None
+    if cg is None:
+        print(f"could not read image: {path}", file=sys.stderr)
+        return ""
     req = Vision.VNRecognizeTextRequest.alloc().init()
-    req.setRecognitionLevel_(1)  # accurate
+    # the constant is 0; a literal 1 selected Fast
+    req.setRecognitionLevel_(Vision.VNRequestTextRecognitionLevelAccurate)
     handler = Vision.VNImageRequestHandler.alloc().initWithCGImage_options_(cg, None)
-    handler.performRequests_error_([req], None)
+    ok, err = handler.performRequests_error_([req], None)
+    if not ok:
+        print(f"Vision request failed: {err}", file=sys.stderr)
+        return ""
     lines = []
     for obs in req.results() or []:
         cand = obs.topCandidates_(1)
@@ -47,12 +54,13 @@ def main():
         print("Needs Vision framework bindings:")
         print("  python3 -m pip install --user pyobjc-framework-Vision pyobjc-framework-Quartz")
         sys.exit(1)
-    tmp = Path(tempfile.mktemp(suffix=".png"))
-    subprocess.run(["screencapture", "-i", str(tmp)], check=False)
-    if not tmp.exists() or tmp.stat().st_size == 0:
-        return  # cancelled
-    text = ocr(str(tmp))
-    tmp.unlink(missing_ok=True)
+    # TemporaryDirectory so the screenshot cannot outlive the run, even if OCR raises
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d) / "region.png"
+        subprocess.run(["screencapture", "-i", str(tmp)], check=False)
+        if not tmp.exists() or tmp.stat().st_size == 0:
+            return  # cancelled
+        text = ocr(str(tmp))
     if text:
         subprocess.run(["pbcopy"], input=text, text=True)
         subprocess.run(["osascript", "-e",

@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 </p>
 
-> ⚠️ **v1.0 — written but not yet verified on-device.** Test on your machine before relying on it.
+> **Note:** the text reading is tested, but not yet the drag-to-select step.
 
 Select a screen region, OCR it with macOS Vision, and copy the recognised text to the clipboard. Requires pyobjc Vision + Quartz frameworks: python3 -m pip install --user pyobjc-framework-Vision pyobjc-framework-Quartz
 
@@ -22,7 +22,7 @@ _Screenshot coming soon._
 
 ## Installation
 
-Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+Clone the repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
 
 ```bash
 git clone https://github.com/SUDARSHANCHAUDHARI/ScreenshotOCR.git
@@ -42,7 +42,7 @@ python3 screenshot_ocr.py --about
 
 ## Tools catalog
 
-Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
+Part of the [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 

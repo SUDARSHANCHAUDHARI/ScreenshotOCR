@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-screenshot_ocr.py — ScreenshotOCR (SudarshanTechLabs)   [UNVERIFIED — needs pyobjc Vision]
+screenshot_ocr.py — ScreenshotOCR (SudarshanTechLabs)   [needs pyobjc Vision]
 
 Select a screen region, OCR it with macOS Vision, and copy the recognised text to the
 clipboard. Requires pyobjc Vision + Quartz frameworks:
@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 ABOUT = ("\n  ScreenshotOCR v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def ocr(path: str) -> str:
